@@ -1,0 +1,118 @@
+/* =====================================================
+   ANIMACIONES - CASA BAMBÚ
+   ===================================================== */
+
+/* Stagger en items */
+.section.active .item-card:nth-child(1) { animation-delay: .05s; }
+.section.active .item-card:nth-child(2) { animation-delay: .1s; }
+.section.active .item-card:nth-child(3) { animation-delay: .15s; }
+.section.active .item-card:nth-child(4) { animation-delay: .2s; }
+.section.active .item-card:nth-child(5) { animation-delay: .25s; }
+.section.active .item-card:nth-child(6) { animation-delay: .3s; }
+.section.active .item-card:nth-child(7) { animation-delay: .35s; }
+.section.active .item-card:nth-child(8) { animation-delay: .4s; }
+.section.active .item-card:nth-child(n+9) { animation-delay: .45s; }
+
+/* Brillo elegante en hover de cards */
+.item-card {
+  position: relative;
+}
+.item-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(212, 175, 55, 0.08) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity .5s, transform .8s;
+  transform: translateX(-100%);
+  pointer-events: none;
+  border-radius: 14px;
+}
+.item-card:hover::after {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+/* Logo flotante en hero */
+.hero-logo {
+  animation: floatLogo 4s ease-in-out infinite;
+}
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Aparición del título de sección */
+.section.active .section-title {
+  animation: titleSlide 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes titleSlide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Botón nav pulse cuando activo */
+.nav-btn.active {
+  animation: navPulse 0.5s ease;
+}
+@keyframes navPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Brillo en estrellas seleccionadas */
+.rating .star.active {
+  animation: starPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes starPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.8)); }
+  100% { transform: scale(1.15); }
+}
+
+/* Reveal suave de servicios */
+.services-grid .service-card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardReveal 0.6s ease forwards;
+}
+.services-grid .service-card:nth-child(1) { animation-delay: 0.1s; }
+.services-grid .service-card:nth-child(2) { animation-delay: 0.2s; }
+.services-grid .service-card:nth-child(3) { animation-delay: 0.3s; }
+.services-grid .service-card:nth-child(4) { animation-delay: 0.4s; }
+.services-grid .service-card:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes cardReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reward cards reveal */
+.section.active .reward-card,
+.section.active .points-tracker {
+  animation: cardReveal 0.6s ease backwards;
+}
+.section.active .reward-card:nth-child(1) { animation-delay: 0.1s; }
+.section.active .reward-card:nth-child(2) { animation-delay: 0.2s; }
+.section.active .reward-card:nth-child(3) { animation-delay: 0.3s; }
+.section.active .reward-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Form group fade in */
+.section.active .form-group {
+  animation: cardReveal 0.5s ease backwards;
+}
+.section.active .form-group:nth-child(1) { animation-delay: 0.05s; }
+.section.active .form-group:nth-child(2) { animation-delay: 0.15s; }
+.section.active .form-group:nth-child(3) { animation-delay: 0.25s; }
+.section.active .form-group:nth-child(4) { animation-delay: 0.35s; }
+.section.active .form-group:nth-child(5) { animation-delay: 0.45s; }
+
+/* Glow ambient */
+@keyframes ambientGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.25); }
+}
+.brand img {
+  animation: ambientGlow 3s ease-in-out infinite;
+  border-radius: 50%;
+}
